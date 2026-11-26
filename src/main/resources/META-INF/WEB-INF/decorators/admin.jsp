@@ -17,7 +17,8 @@ ul.pagination { list-style: none; padding: 0; display: flex; gap: 4px; }
 <body>
 	<header>
 		<b>ADMIN</b> | <a href="/admin">Dashboard</a> |
-		<a href="/admin/categories/searchpaginated">Categories</a> | <a href="/">Về trang web</a>
+		<a href="/admin/categories/searchpaginated">Categories</a> | <a href="/">Về trang web</a> |
+		<c:out value="${sessionScope.account.username}" /> | <a href="/logout">Đăng xuất</a>
 	</header>
 	<hr>
 	<sitemesh:write property="body" />
