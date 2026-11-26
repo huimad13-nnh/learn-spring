@@ -32,4 +32,8 @@ public class UserServiceImpl implements UserService {
 		return userRepository.save(user);
 	}
 
+	@Override
+	public Optional<User> login(String username, String password) {
+		return userRepository.findByUsername(username).filter(u -> PasswordHasher.matches(password, u.getPassword()));
+	}
 }

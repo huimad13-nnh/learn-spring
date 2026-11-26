@@ -1,5 +1,6 @@
 package io.github.huimad13_nnh.controllers;
 
+import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -10,9 +11,12 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import io.github.huimad13_nnh.entity.User;
 import io.github.huimad13_nnh.services.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class AuthController {
+
+	public static final String SESSION_ACCOUNT = "account";
 
 	private final UserService userService;
 
@@ -49,6 +53,26 @@ public class AuthController {
 		userService.register(username, password, fullname);
 		ra.addFlashAttribute("message", "Đăng ký thành công, mời đăng nhập");
 		return "redirect:/login";
+	}
+
+	@GetMapping("/login")
+	public String loginForm() {
+		return "auth/login";
+	}
+
+	@PostMapping("/login")
+	public String login(ModelMap model, HttpServletRequest request, @RequestParam String username,
+			@RequestParam String password) {
+		Optional<User> user = userService.login(username.trim(), password);
+		if (user.isEmpty()) {
+			model.addAttribute("error", "Sai tên đăng nhập hoặc mật khẩu");
+			model.addAttribute("username", username);
+			return "auth/login";
+		}
+		request.getSession(); // đảm bảo có session trước khi đổi id
+		request.changeSessionId(); // chống session fixation
+		request.getSession().setAttribute(SESSION_ACCOUNT, user.get());
+		return "redirect:/admin";
 	}
 
 }

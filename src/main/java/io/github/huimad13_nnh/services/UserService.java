@@ -9,4 +9,5 @@ public interface UserService {
 
 	User register(String username, String password, String fullname);
 
+	Optional<User> login(String username, String password);
 }
