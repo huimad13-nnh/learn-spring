@@ -38,7 +38,8 @@
 					<td>${cate.status ? 'Hoạt động' : 'Khóa'}</td>
 					<td>
 						<a href="/admin/categories/edit/${cate.id}">Sửa</a>
-						<a href="/admin/categories/delete/${cate.id}">Xóa</a>
+						<form method="post" action="/admin/categories/delete/${cate.id}" style="display:inline"
+							onsubmit="return confirm('Xóa category này?')"><button>Xóa</button></form>
 					</td>
 				</tr>
 			</c:forEach>
